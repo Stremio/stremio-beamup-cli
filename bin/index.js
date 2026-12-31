@@ -144,8 +144,9 @@ program
 
 program
   .command('secrets')
-  .option('<secret-name> <secret-value>')
-  .description('adds secrets to the project as environment variables')
+  .option('<secret-name> <secret-value>', 'adds secrets to the project as environment variables')
+  .option('get <secret-name>', "reads the environment variable's value from the project")
+  .description('add or get secrets from the project as environment variables')
   .action(commands.secrets)
 
 program
