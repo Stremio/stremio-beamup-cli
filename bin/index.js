@@ -74,6 +74,13 @@ const commands = {
 			} catch(e) {
 				console.log('An error occured while reading the secret from the project.')
 			}
+		} else if (args[0] === "show") {
+			try {
+				await ssh.showSecrets(opts)
+				console.log('Printed the project environment')
+			} catch(e) {
+				console.log('An error occured while printing the project environment.')
+			}
 		} else {
 			try {
 				await ssh.addSecret(opts, {
@@ -144,6 +151,7 @@ program
 
 program
   .command('secrets')
+  .option('show', "pretty-print the project's environment")
   .option('<secret-name> <secret-value>', 'adds secrets to the project as environment variables')
   .option('get <secret-name>', "reads the environment variable's value from the project")
   .description('add or get secrets from the project as environment variables')
