@@ -65,16 +65,7 @@ const commands = {
 		const globalOpts = await config.global()
 		const projectOpts = await config.project(globalOpts)
 		const opts = Object.assign({}, globalOpts, projectOpts)
-		if (args[0] === "get") {
-			try {
-				await ssh.getSecret(opts, {
-					name: args[1]
-				})
-				console.log('Read "'+args[1]+'" from the project environment')
-			} catch(e) {
-				console.log('An error occured while reading the secret from the project.')
-			}
-		} else if (args[0] === "show") {
+		if (args[0] === "show") {
 			try {
 				await ssh.showSecrets(opts)
 				console.log('Printed the project environment')
@@ -153,7 +144,6 @@ program
   .command('secrets')
   .option('show', "pretty-print the project's environment")
   .option('<secret-name> <secret-value>', 'adds secrets to the project as environment variables')
-  .option('get <secret-name>', "reads the environment variable's value from the project")
   .description('add or get secrets from the project as environment variables')
   .action(commands.secrets)
 
