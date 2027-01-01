@@ -65,14 +65,23 @@ const commands = {
 		const globalOpts = await config.global()
 		const projectOpts = await config.project(globalOpts)
 		const opts = Object.assign({}, globalOpts, projectOpts)
-		try {
-			await ssh.addSecret(opts, {
-				name: args[0],
-				value: args[1],
-			})
-			console.log('Added secret "'+args[0]+'" to project')
-		} catch(e) {
-			console.log('An error occured while adding the secret to the project.')
+		if (args[0] === "show") {
+			try {
+				await ssh.showSecrets(opts)
+				console.log('Printed the project environment')
+			} catch(e) {
+				console.log('An error occured while printing the project environment.')
+			}
+		} else {
+			try {
+				await ssh.addSecret(opts, {
+					name: args[0],
+					value: args[1],
+				})
+				console.log('Added secret "'+args[0]+'" to project')
+			} catch(e) {
+				console.log('An error occured while adding the secret to the project.')
+			}
 		}
 		process.exit(0)
 	},
@@ -133,8 +142,9 @@ program
 
 program
   .command('secrets')
-  .option('<secret-name> <secret-value>')
-  .description('adds secrets to the project as environment variables')
+  .option('show', "pretty-print the project's environment")
+  .option('<secret-name> <secret-value>', 'adds secrets to the project as environment variables')
+  .description('add or get secrets from the project as environment variables')
   .action(commands.secrets)
 
 program
